@@ -96,7 +96,6 @@ def train(df, target_col, test_size, random_state):
 
 def main():
     parser = argparse.ArgumentParser(description="Train Stroke Prediction Model")
-    parser.add_argument("--data", default="health.csv", help="Path to CSV file")
     parser.add_argument("--target", default=None, help="Target column name")
     parser.add_argument("--test-size", type=float, default=0.2)
     parser.add_argument("--random-state", type=int, default=42)
@@ -105,9 +104,9 @@ def main():
 
     args = parser.parse_args()
 
-    data_path = Path(args.data)
+    data_path = Path("health.csv")
     if not data_path.exists():
-        raise FileNotFoundError(f"CSV not found: {data_path}")
+        raise FileNotFoundError("health.csv not found in project folder.")
 
     df = pd.read_csv(data_path, na_values=["N/A", "NA", ""])
 
@@ -119,6 +118,8 @@ def main():
         )
 
     print(f"Training model with target: {target_col}")
+    print("Dataset used: health.csv")
+    print(f"Total rows: {len(df)}")
 
     pipeline, metrics = train(
         df,
